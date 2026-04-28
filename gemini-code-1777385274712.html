@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Fades | Beauty Studios Parkdale</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --silver: #C0C0C0;
+            --black: #0a0a0a;
+            --gray: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--black);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: var(--silver);
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=2074&auto=format&fit=crop') center/cover;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 1.1;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--silver), var(--gold), var(--silver));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--silver);
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            padding: 15px 40px;
+            border: 2px solid var(--gold);
+            background: transparent;
+            color: var(--gold);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--black);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- Services --- */
+        .services {
+            padding: 100px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            background: var(--black);
+        }
+
+        .service-card {
+            background: var(--gray);
+            padding: 50px 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.3s;
+        }
+
+        .service-card h3 { 
+            color: var(--gold); 
+            margin-bottom: 15px; 
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+        }
+
+        .service-card p { opacity: 0.8; font-size: 0.9rem; }
+
+        /* --- Location Section --- */
+        .parkdale-tag {
+            padding: 100px 10%;
+            text-align: center;
+            background: #111;
+        }
+
+        .parkdale-tag h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--silver);
+        }
+
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid var(--gray);
+            font-size: 0.8rem;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="logo-text">MR. FADES</div>
+        <div class="nav-links">
+            <a href="#">Services</a>
+            <a href="#">Parkdale</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="reveal">MR. FADES</h1>
+            <p class="reveal">Beauty Studios</p>
+            <button class="cta-button reveal">Book Your Cut</button>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="service-card">
+            <h3>Signature Fade</h3>
+            <p>Precision tapering and blending for a sharp, clean finish.</p>
+        </div>
+        <div class="service-card">
+            <h3>Beard Sculpting</h3>
+            <p>Hot towel treatment and lineup to define your look.</p>
+        </div>
+        <div class="service-card">
+            <h3>Royal Shave</h3>
+            <p>Traditional straight razor shave for the ultimate smooth feel.</p>
+        </div>
+    </section>
+
+    <section class="parkdale-tag">
+        <h2 class="scroll-reveal">PARKDALE'S FINEST</h2>
+        <p class="scroll-reveal">Located in the heart of the community. Elevating the standard of grooming.</p>
+    </section>
+
+    <footer>
+        &copy; 2026 MR. FADES BEAUTY STUDIOS. ALL RIGHTS RESERVED.
+    </footer>
+
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Entrance
+        const tl = gsap.timeline();
+        tl.from(".hero-content .reveal", {
+            y: 50,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.3,
+            ease: "power4.out"
+        });
+
+        // Scroll Animations for Services
+        gsap.from(".service-card", {
+            scrollTrigger: {
+                trigger: ".services",
+                start: "top 80%",
+            },
+            y: 100,
+            opacity: 0,
+            duration: 1,
+            stagger: 0.2,
+            ease: "power2.out"
+        });
+
+        // Scroll Animation for Parkdale Text
+        gsap.from(".scroll-reveal", {
+            scrollTrigger: {
+                trigger: ".parkdale-tag",
+                start: "top 85%",
+            },
+            scale: 0.9,
+            opacity: 0,
+            duration: 1.5,
+            ease: "expo.out"
+        });
+    </script>
+</body>
+</html>
